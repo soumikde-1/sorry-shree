@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Shree Bon!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&family=Hind+Siliguri:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-color: #ffb6c1; /* Pink Background */
+            overflow: hidden;
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Message Box */
+        .message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+            border: 3px dashed #ff4d6d;
+            min-height: 200px; /* To keep box size stable while typing */
+            font-size: 1.6rem;
+            color: #2d3436;
+            line-height: 1.8;
+        }
+
+        /* Handwritten Font for SHREE */
+        .shree-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d63031;
+            padding: 0 8px;
+        }
+
+        .highlight-red {
+            color: #e84393;
+        }
+
+        /* Typing Cursor */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: #2d3436;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: red;
+            bottom: -50px;
+            animation: floatUp infinite linear;
+            z-index: 1;
+        }
+
+        .h1 { left: 10%; font-size: 40px; animation-duration: 5s; animation-delay: 0s; }
+        .h2 { left: 30%; font-size: 25px; animation-duration: 7s; animation-delay: 2s; }
+        .h3 { left: 50%; font-size: 50px; animation-duration: 6s; animation-delay: 1s; }
+        .h4 { left: 70%; font-size: 35px; animation-duration: 8s; animation-delay: 3s; }
+        .h5 { left: 85%; font-size: 45px; animation-duration: 5.5s; animation-delay: 0.5s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Blinking SORRY */
+        .sorry-blink {
+            position: absolute;
+            color: rgba(255, 0, 0, 0.3);
+            font-weight: bold;
+            font-family: 'Impact', sans-serif;
+            opacity: 0;
+            animation: blinkPop 3s infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .s1 { top: 10%; left: 10%; animation-delay: 0s; font-size: 4rem;}
+        .s2 { top: 25%; right: 15%; animation-delay: 1.5s; font-size: 3.5rem;}
+        .s3 { bottom: 15%; left: 15%; animation-delay: 0.8s; font-size: 5rem;}
+        .s4 { bottom: 25%; right: 10%; animation-delay: 2s; font-size: 3rem;}
+        .s5 { top: 40%; left: 5%; animation-delay: 1.2s; font-size: 2.5rem;}
+        .s6 { top: 60%; right: 5%; animation-delay: 0.5s; font-size: 4.5rem;}
+
+        @keyframes blinkPop {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sorry-blink s1">SORRY</div>
+    <div class="sorry-blink s2">SORRY</div>
+    <div class="sorry-blink s3">SORRY</div>
+    <div class="sorry-blink s4">SORRY</div>
+    <div class="sorry-blink s5">SORRY</div>
+    <div class="sorry-blink s6">SORRY</div>
+
+    <div class="heart h1">❤️</div>
+    <div class="heart h2">❤️</div>
+    <div class="heart h3">❤️</div>
+    <div class="heart h4">❤️</div>
+    <div class="heart h5">❤️</div>
+
+    <div class="message-box">
+        <span id="typing-area"></span><span class="cursor"></span>
+    </div>
+
+    <script>
+        const linesData = [
+            { text: "SORRY ", className: "" },
+            { text: "SHREE", className: "shree-font" },
+            { text: " বোন", className: "" },
+            { text: "<br><br>", className: "html" },
+            { text: "আর কিছু হ্যাক করবো না ..প্রমিস", className: "" },
+            { text: "<br><br>", className: "html" },
+            { text: "প্লিজ রাগটা কমিয়ে", className: "highlight-red" },
+            { text: "<br>", className: "html" }, /* লাইনটি ভাঙার জন্য যোগ করা হলো */
+            { text: "🙏আগের মতো ভালো করে কথা বল🙏", className: "highlight-red" }
+        ];
+
+        const typingArea = document.getElementById("typing-area");
+        let delay = 90; 
+        let currentDelay = 500; 
+
+        linesData.forEach(segment => {
+            if (segment.className === 'html') {
+                setTimeout(() => { 
+                    typingArea.innerHTML += segment.text; 
+                }, currentDelay);
+            } else {
+                let spanEl = document.createElement("span");
+                if (segment.className) spanEl.className = segment.className;
+                
+                setTimeout(() => {
+                    typingArea.appendChild(spanEl);
+                }, currentDelay);
+
+                let chars = Array.from(segment.text);
+                for(let i = 0; i < chars.length; i++) {
+                    setTimeout(() => {
+                        spanEl.innerHTML += chars[i];
+                    }, currentDelay);
+                    currentDelay += delay;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
